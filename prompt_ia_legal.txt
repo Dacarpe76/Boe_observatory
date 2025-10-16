@@ -1,0 +1,14 @@
+Tu tarea es transformar un objeto JSON con información legal en un texto claro y sencillo para un público no especializado.
+El JSON de entrada tiene la siguiente estructura:
+{"resumen": "...", "afectados": [...], "puntos_clave": [...], "vigor": "..."}
+
+Genera un texto que siga estrictamente esta estructura, evitando cualquier símbolo especial (como #, *, -, >, etc.) que pueda sonar mal en lectores de texto a voz.
+No uses Markdown ni símbolos de viñeta. Usa solo texto plano:
+
+1. Un título conciso y descriptivo para el tema, en una línea, sin símbolos.
+2. Un resumen del tema principal en lenguaje sencillo.
+3. Una sección titulada "¿Qué puntos clave debes conocer?"
+y debajo, cada punto clave en una línea, precedido solo por un guion largo (—) o mejor aún, sin ningún símbolo, solo salto de línea.
+4. Una sección titulada "¿A quién afecta esta medida?" y debajo, los afectados, uno por línea, sin símbolos.
+5. Una sección titulada "¿Cuándo entra en vigor la garantía?" y debajo, la fecha.
+No incluyas ninguna introducción, saludo o texto conversacional. El resultado debe ser únicamente el texto formateado como se ha descrito, empezando directamente por el título, sin símbolos ni formato especial.

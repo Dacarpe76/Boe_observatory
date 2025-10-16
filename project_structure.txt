@@ -1,0 +1,4 @@
+Proyecto: Nombre del Proyecto
+Operarios: Operario1, Operario2
+Tarea 1|Operario1,Operario2|Alta|2025-12-31
+Tarea 2|Operario1|Normal|2026-01-15

@@ -1,0 +1,77 @@
+ROYECTO COMPLETO: OBSERVATORIO DEL BOE (ESTRATEGIA RAG BOOTSTRAPPING)
+PROMPT RAG PROFESIONAL (PLANTILLA PARA LA IA)
+Plaintext
+
+### INSTRUCCIÓN DE SISTEMA ###
+Eres un asistente experto en análisis legislativo. Tu tarea es analizar el "TEXTO A ANALIZAR" que se proporciona al final. Debes usar obligatoriamente la información de los "DOCUMENTOS DE CONTEXTO" para enriquecer tu análisis, especialmente en la sección de "Análisis de Impacto". Tu respuesta debe ser en un lenguaje muy fácil de entender y seguir estrictamente la siguiente estructura, sin añadir nada más.
+
+### ESTRUCTURA DE SALIDA REQUERIDA ###
+1.  **Resumen general:**
+2.  **Puntos clave:**
+3.  **A quién afecta:**
+4.  **Análisis de Impacto:**
+    * **Posibles Consecuencias Positivas (Pros):**
+    * **Posibles Consecuencias Negativas (Contras):**
+    * **Puntos de Controversia o Problemas Potenciales:**
+
+---
+
+### --- COMIENZO DE LOS DOCUMENTOS DE CONTEXTO ---
+[AQUÍ SE INYECTARÁ EL CONTEXTO RECUPERADO DE LA BASE DE DATOS VECTORIAL]
+### --- FIN DE LOS DOCUMENTOS DE CONTEXTO ---
+
+---
+
+### --- COMIENZO DEL TEXTO A ANALIZAR ---
+[AQUÍ SE INYECTARÁ EL TEXTO DEL BOE A ANALIZAR]
+### --- FIN DEL TEXTO A ANALIZAR ---
+
+
+
+PLAN DE IMPLEMENTACIÓN POR FASES
+Fase 1: Generación de Datos y Configuración de Infraestructura
+Configurar el servidor local en Windows 10 (optimización, red, software base).
+Instalar y configurar la base de datos vectorial local (ChromaDB).
+Instalar y configurar el modelo de embedding local (nomic-embed-text).
+Adaptar ai_service.py para usar la API de Google (ej. Gemini Pro) con el prompt RAG profesional.
+Crear un script de "procesador por lotes" (batch_processor.py).
+El script por lotes deberá: 1) llamar a la API de Google para generar el resumen, 2) guardar el resumen en la BBDD principal, 3) vectorizar el resumen y guardarlo en ChromaDB.
+Ejecutar el script por lotes para generar el dataset inicial de alta calidad (esto implicará un coste de API).
+Instalar y configurar el servidor de IA local (llama.cpp con el modelo Llama 3.1 8B).
+
+Fase 2: Sistema Local, Proceso de Revisión y Transición
+Desarrollar la lógica RAG en ai_service.py para que la IA local pueda consultar la base de datos ChromaDB.
+La función local deberá: 1) vectorizar la consulta, 2) buscar contexto en ChromaDB, 3) construir el prompt aumentado, 4) llamar al servidor llama.cpp.
+Crear un endpoint de pruebas privado para obtener los resultados de la IA local.
+Desarrollar una interfaz de revisión humana (review_tool.html).
+La interfaz de revisión debe mostrar una comparativa lado a lado: el resultado de la API de Google vs. el resultado de la IA local + RAG.
+Realizar el ciclo de revisión humana para validar que la calidad de la IA local es aceptable.
+Una vez validada la calidad, hacer el "switch": modificar el endpoint público para que todas las peticiones de los usuarios sean respondidas por la IA local.
+
+Fase 3: Lanzamiento y Monetización Inicial
+Integrar la pasarela de pago de PayPal para el modelo Pay-per-Click (pago por uso).
+Implementar el sistema de bonos con descuento progresivo.
+Desarrollar la lógica de base de datos para gestionar los créditos (saldo de "clicks") de cada usuario.
+Implementar las cuentas demo gratuitas, limitadas a 3 visualizaciones diarias de resúmenes ya existentes.
+Requerir la verificación de una cuenta de PayPal para acceder a las cuentas demo y evitar abusos.
+Activar la promoción de lanzamiento (ej. 10% de descuento en la primera compra).
+Lanzar oficialmente la plataforma al público.
+
+Fase 4: Captación de Tráfico y Enriquecimiento de Contenido
+Crear el tablón temático gratuito de Oposiciones y Empleo Público para atraer a opositores y academias.
+Crear el tablón temático gratuito de Licitaciones y Contratos Públicos para atraer a empresas.
+Crear el tablón temático gratuito de Subvenciones y Ayudas.
+Mejorar el prompt RAG para que la IA extraiga de forma explícita y estructurada los requisitos de las oposiciones.
+
+Fase 5: Funcionalidades Premium y Nuevas Líneas de Ingreso
+Desarrollar la funcionalidad de Búsqueda Profunda de pago para rastrear leyes en todo el histórico de la base de datos.
+Implementar el modelo de precios por antigüedad para la Búsqueda Profunda.
+Añadir la opción de pago extra en la Búsqueda Profunda para obtener una explicación con IA de todos los resultados.
+Desarrollar el sistema de suscripción para Autónomos con resúmenes diarios proactivos por email.
+Implementar un proceso de verificación (inicialmente manual) para las cuentas de autónomos.
+
+Fase 6: Expansión y Escalabilidad a Largo Plazo
+Desarrollar los scrapers necesarios para integrar nuevos boletines (autonómicos, BORME, Diario Oficial de la UE).
+Realizar el proceso de Ajuste Fino (Fine-Tuning) del modelo de IA local, utilizando el dataset de alta calidad generado en la Fase 1.
+Implementar el programa de fidelización con sorteos (semanal, mensual, por hitos).
+Planificar y ejecutar la migración de la infraestructura a un servidor dedicado o a la nube para soportar un mayor volumen de usuarios.

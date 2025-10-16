@@ -1,0 +1,14 @@
+Proyecto: Plataforma Automatizada "Observatorio del BOE"
+Operarios: Daniel
+Configurar entorno de desarrollo (Python, VS Code, Git)|Daniel|Normal|2025-10-09
+Escribir script para descargar sumario XML del BOE|Daniel|Normal|2025-10-13
+Parsear XML y extraer texto de una disposición|Daniel|Normal|2025-10-15
+Crear función para enviar texto a API de IA|Daniel|Normal|2025-10-17
+Diseñar prompt de IA para "traducción" a lenguaje llano|Daniel|Normal|2025-10-20
+Redactar tesis principal del libro "La Constitución que nos merecemos"|Daniel|Normal|2025-10-21
+Diseñar prompt de IA para relacionar BOE con el libro|Daniel|Normal|2025-10-24
+Crear servidor web mínimo (Flask/FastAPI)|Daniel|Normal|2025-10-28
+Escribir HTML básico con marcadores para el contenido|Daniel|Normal|2025-10-30
+Conectar script al servidor para mostrar resultados en el HTML|Daniel|Normal|2025-11-04
+Guardar análisis diario en un archivo JSON|Daniel|Normal|2025-11-06
+Hacer que la web lea y muestre el último JSON guardado|Daniel|Normal|2025-11-10

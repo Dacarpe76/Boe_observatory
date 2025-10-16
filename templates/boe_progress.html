@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatorio del BOE</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --highlight-color: #3498db;
+            --bg-color: #f4f4f9;
+            --main-bg-color: #fff;
+            --border-color: #ddd;
+            --selection-color: #dbeafe;
+        }
+        body { font-family: sans-serif; margin: 0; background-color: var(--bg-color); color: #333; }
+        .container { max-width: 1400px; margin: 20px auto; padding: 20px; background-color: var(--main-bg-color); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        header { border-bottom: 2px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; }
+        h1 { color: var(--primary-color); margin: 0; }
+        .controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+        input[type="search"] { padding: 8px; border-radius: 4px; border: 1px solid #ccc; font-size: 1em; flex-grow: 1; }
+        .entry-list ul { list-style-type: none; padding: 0; }
+        .entry-list li { padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; transition: background-color 0.2s; display: flex; justify-content: space-between; align-items: flex-start; }
+        .entry-list li:hover { background-color: #ecf0f1; }
+        .entry-list li.selected-entry { background-color: var(--selection-color); }
+        .entry-content { display: flex; flex-direction: column; flex-grow: 1; margin-right: 15px; }
+        .entry-id { font-family: monospace; font-size: 0.8em; color: #555; margin-bottom: 5px; }
+        .entry-title { font-size: 1em; font-weight: 500; color: #333; }
+        .entry-seccion { font-size: 0.85em; color: #777; margin-top: 5px; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #e74c3c; margin-left: 10px; flex-shrink: 0; margin-top: 5px; }
+        .status-dot.translated { background-color: #2ecc71; }
+        #loader { text-align: center; font-weight: bold; padding: 20px; display: none; }
+        .date-picker-container { position: relative; }
+        #date-picker-button { padding: 8px 12px; border-radius: 4px; border: 1px solid #ccc; background-color: white; cursor: pointer; width: 180px; text-align: center; }
+        #calendar-dropdown { display: none; position: absolute; z-index: 100; background-color: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 10px; width: 280px; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; padding: 5px; }
+        .calendar-header button { background: none; border: none; font-size: 1.2em; cursor: pointer; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .calendar-grid div { text-align: center; padding: 8px 0; border-radius: 4px; }
+        .day-name { font-weight: bold; color: #888; }
+        .day { cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+        .day:hover { background-color: #eee; }
+        .day.today { font-weight: bold; border: 1px solid var(--highlight-color); }
+        .day.downloaded { background-color: var(--highlight-color); color: white; font-weight: bold; }
+        .day.other-month { color: #ccc; cursor: default; }
+        .day.selected { background-color: var(--primary-color); color: white; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+        .modal-content { background-color: #fefefe; margin: 2.5% auto; padding: 20px; border-radius: 8px; width: 95%; max-width: 1200px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); max-height: 90vh; display: flex; flex-direction: column; }
+        .close-button { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-button:hover, .close-button:focus { color: black; }
+        .modal-header { padding: 10px 15px; border-bottom: 1px solid #ddd; background-color: #f9f9f9; border-radius: 8px 8px 0 0; }
+        .modal-header p { margin: 0; font-style: italic; color: #555; }
+        .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 0; }
+        .modal-body h2 { margin-top: 0; }
+        .content-box { padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa; white-space: pre-wrap; word-wrap: break-word; max-height: 65vh; overflow-y: auto; }
+
+        /* ===== NUEVOS ESTILOS PARA LAS TABLAS ===== */
+        .content-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+            font-size: 0.9em;
+        }
+        .content-box th, .content-box td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .content-box th {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header><h1>Observatorio del BOE</h1><p>Tamaño de la base de datos: <strong>{{ db_size_mb | round(2) }} MB</strong></p></header>
+    <div class="controls">
+        <div class="date-picker-container">
+            <div id="date-picker-button">Seleccionar fecha</div>
+            <div id="calendar-dropdown">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button><span id="month-year"></span><button id="next-month">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-days"></div>
+            </div>
+        </div>
+        <input type="search" id="search-box" placeholder="Buscar en el BOE...">
+    </div>
+    <div id="loader">Cargando...</div>
+    <div class="entry-list" id="boe-entries"></div>
+</div>
+
+<div id="content-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="modal-header"><p><strong>Disclaimer:</strong> El texto simplificado es una interpretación generada por IA y no tiene validez legal. Consulte siempre el texto original del BOE para cualquier uso oficial.</p></div>
+        <div class="modal-body">
+            <div class="original-text"><h2>Texto Original</h2><div class="content-box" id="original-text-content"></div></div>
+            <div class="simplified-text"><h2>Texto Simplificado (IA)</h2><div class="content-box" id="simplified-text-content"></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchBox = document.getElementById('search-box');
+    const entriesContainer = document.getElementById('boe-entries');
+    const loader = document.getElementById('loader');
+    const modal = document.getElementById('content-modal');
+    const originalContent = document.getElementById('original-text-content');
+    const simplifiedContent = document.getElementById('simplified-text-content');
+    const closeButton = document.querySelector('.close-button');
+    const datePickerButton = document.getElementById('date-picker-button');
+    const calendarDropdown = document.getElementById('calendar-dropdown');
+    const monthYearDisplay = document.getElementById('month-year');
+    const calendarDays = document.getElementById('calendar-days');
+    const prevMonthBtn = document.getElementById('prev-month');
+    const nextMonthBtn = document.getElementById('next-month');
+    let downloadedBoeDates = [];
+    let calendarDate = new Date();
+    let selectedDate = new Date().toISOString().split('T')[0];
+
+    // El resto del JS no necesita cambios, excepto una línea en loadEntryContent
+    function renderCalendar() {
+        calendarDays.innerHTML = '';
+        const month = calendarDate.getMonth();
+        const year = calendarDate.getFullYear();
+        monthYearDisplay.textContent = new Date(year, month).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+        ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(day => {
+            const dayNameEl = document.createElement('div');
+            dayNameEl.className = 'day-name';
+            dayNameEl.textContent = day;
+            calendarDays.appendChild(dayNameEl);
+        });
+        let dayOffset = (new Date(year, month, 1).getDay() === 0) ? 6 : new Date(year, month, 1).getDay() - 1;
+        for (let i = 0; i < dayOffset; i++) { calendarDays.appendChild(document.createElement('div')); }
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayStr = new Date().toISOString().split('T')[0];
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayEl = document.createElement('div');
+            dayEl.className = 'day';
+            dayEl.textContent = day;
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            dayEl.dataset.date = dateStr;
+            if (dateStr === todayStr) dayEl.classList.add('today');
+            if (downloadedBoeDates.includes(dateStr)) dayEl.classList.add('downloaded');
+            if (dateStr === selectedDate) dayEl.classList.add('selected');
+            calendarDays.appendChild(dayEl);
+        }
+    }
+    function showLoader(visible) { loader.style.display = visible ? 'block' : 'none'; }
+    async function loadInitialData() {
+        showLoader(true);
+        
+        // Get dates for calendar
+        const datesResponse = await fetch('/api/available_dates');
+        downloadedBoeDates = await datesResponse.json();
+
+        // Try to find latest entries
+        let entries = [];
+        for (let i = 0; i < 7; i++) {
+            let dateToTry = new Date();
+            dateToTry.setDate(dateToTry.getDate() - i);
+            let dateStr = dateToTry.toISOString().split('T')[0];
+            
+            const entriesResponse = await fetch(`/api/boe_entries/${dateStr}`);
+            entries = await entriesResponse.json();
+
+            if (entries.length > 0) {
+                selectedDate = dateStr; // We found a valid date
+                break; // Exit loop
+            }
+        }
+
+        updateDatePickerButton();
+        displayEntries(entries);
+
+        // Refresh calendar with potentially new date
+        const finalDatesResponse = await fetch('/api/available_dates');
+        downloadedBoeDates = await finalDatesResponse.json();
+        renderCalendar();
+
+        showLoader(false);
+    }
+    async function loadEntriesForDate(date, entryIdToHighlight = null) {
+        showLoader(true);
+        entriesContainer.innerHTML = '';
+        const response = await fetch(`/api/boe_entries/${date}`);
+        const entries = await response.json();
+        if (!downloadedBoeDates.includes(date) && entries.length > 0) {
+            const datesResponse = await fetch('/api/available_dates');
+            downloadedBoeDates = await datesResponse.json();
+            renderCalendar();
+        }
+        displayEntries(entries, entryIdToHighlight);
+        showLoader(false);
+    }
+    function updateDatePickerButton() {
+        const [year, month, day] = selectedDate.split('-');
+        datePickerButton.textContent = new Date(year, month-1, day).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    async function loadSearchResults(query) {
+        if (query.length < 3) return;
+        showLoader(true);
+        entriesContainer.innerHTML = '';
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+        const results = await response.json();
+        displayEntries(results);
+        showLoader(false);
+    }
+    function displayEntries(entries, entryIdToHighlight = null) {
+        const ul = document.createElement('ul');
+        if (entries.length === 0) {
+            ul.innerHTML = '<li>No se encontraron resultados.</li>';
+        } else {
+            entries.forEach(entry => {
+                const li = document.createElement('li');
+                li.dataset.id = entry.id;
+                if (entry.date) li.dataset.date = entry.date;
+                if (entry.seccion === 'Búsqueda') {
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'entry-content';
+                    const idSpan = document.createElement('span');
+                    idSpan.className = 'entry-id';
+                    idSpan.textContent = entry.id;
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'entry-title';
+                    titleSpan.textContent = entry.title;
+                    const seccionSpan = document.createElement('span');
+                    seccionSpan.className = 'entry-seccion';
+                    const [year, month, day] = entry.date.split('-');
+                    const formattedDate = new Date(year, month - 1, day).toLocaleDateString('es-ES', {day: '2-digit', month: 'long', year: 'numeric'});
+                    seccionSpan.textContent = `Publicado el ${formattedDate}`;
+                    contentDiv.appendChild(idSpan);
+                    contentDiv.appendChild(titleSpan);
+                    contentDiv.appendChild(seccionSpan);
+                    li.appendChild(contentDiv);
+                } else {
+                    const titleSpan = document.createElement('span');
+                    const titlePrefix = entry.has_translation ? '* ' : '';
+                    titleSpan.textContent = `[${entry.seccion}] ${titlePrefix}${entry.title}`;
+                    li.appendChild(titleSpan);
+                }
+                const dot = document.createElement('span');
+                dot.className = 'status-dot';
+                if (entry.has_translation) dot.classList.add('translated');
+                li.appendChild(dot);
+                ul.appendChild(li);
+                if (entry.id === entryIdToHighlight) {
+                    li.classList.add('selected-entry');
+                }
+            });
+        }
+        entriesContainer.innerHTML = '';
+        entriesContainer.appendChild(ul);
+    }
+
+    // ***** FUNCIÓN MODIFICADA *****
+    async function loadEntryContent(entryId) {
+        showLoader(true);
+        originalContent.innerHTML = 'Cargando texto original...';
+        simplifiedContent.innerHTML = ''; // Clear it initially
+        modal.style.display = 'block';
+
+        const response = await fetch(`/api/boe_entry/${entryId}/original`);
+        const data = await response.json();
+
+        if (data.error) {
+            originalContent.textContent = data.error;
+            showLoader(false);
+            return;
+        }
+        
+        let html = data.original;
+        if (data.annexes && data.annexes.length > 0) {
+            html += '<hr><h2>Anexos</h2><ul>';
+            data.annexes.forEach(annex => {
+                html += `<li><a href="${annex.url}" target="_blank">${annex.description || 'Ver anexo'} (${annex.type})</a></li>`;
+            });
+            html += '</ul>';
+        }
+        originalContent.innerHTML = html;
+
+        const buttonContainer = document.createElement('div');
+
+        // Summarize Button
+        const summarizeButton = document.createElement('button');
+        summarizeButton.textContent = 'Generar resumen por IA';
+        summarizeButton.style.marginRight = '10px';
+        summarizeButton.onclick = async () => {
+            buttonContainer.innerHTML = 'Generando resumen...';
+            const summaryResponse = await fetch(`/api/boe_entry/${entryId}/summarize`, { method: 'POST' });
+            const summaryData = await summaryResponse.json();
+            simplifiedContent.textContent = summaryData.error || summaryData.simplified;
+            
+            const entryLi = entriesContainer.querySelector(`li[data-id="${entryId}"]`);
+            if (entryLi) {
+                const dot = entryLi.querySelector('.status-dot');
+                if (dot && !dot.classList.contains('translated')) dot.classList.add('translated');
+            }
+        };
+        buttonContainer.appendChild(summarizeButton);
+
+        // Translate Button
+        const translateButton = document.createElement('button');
+        translateButton.textContent = 'Traducir a lenguaje llano';
+        translateButton.onclick = async () => {
+            buttonContainer.innerHTML = 'Generando traducción...';
+            const translateResponse = await fetch(`/api/boe_entry/${entryId}/translate`, { method: 'POST' });
+            const translateData = await translateResponse.json();
+            simplifiedContent.textContent = translateData.error || translateData.translation;
+        };
+        buttonContainer.appendChild(translateButton);
+
+        simplifiedContent.appendChild(buttonContainer);
+        
+        showLoader(false);
+    }
+
+    // Event listeners sin cambios
+    datePickerButton.addEventListener('click', () => { calendarDropdown.style.display = calendarDropdown.style.display === 'block' ? 'none' : 'block'; });
+    prevMonthBtn.addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth() - 1); renderCalendar(); });
+    nextMonthBtn.addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth() + 1); renderCalendar(); });
+    calendarDays.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target.classList.contains('day') && target.dataset.date) {
+            selectedDate = target.dataset.date;
+            updateDatePickerButton();
+            renderCalendar();
+            loadEntriesForDate(selectedDate);
+            calendarDropdown.style.display = 'none';
+        }
+    });
+    let searchTimeout;
+    searchBox.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            if (searchBox.value.trim() !== '') {
+                loadSearchResults(searchBox.value.trim());
+            } else {
+                loadEntriesForDate(selectedDate);
+            }
+        }, 500);
+    });
+    entriesContainer.addEventListener('click', (event) => {
+        const li = event.target.closest('li');
+        if (!li || !li.dataset.id) return;
+        if (li.dataset.date) {
+            const date = li.dataset.date;
+            const entryId = li.dataset.id;
+            selectedDate = date;
+            updateDatePickerButton();
+            renderCalendar();
+            loadEntriesForDate(date, entryId);
+        } else {
+            const currentlySelected = entriesContainer.querySelector('.selected-entry');
+            if (currentlySelected) currentlySelected.classList.remove('selected-entry');
+            li.classList.add('selected-entry');
+            loadEntryContent(li.dataset.id);
+        }
+    });
+    closeButton.onclick = () => { modal.style.display = 'none'; }
+    window.onclick = (event) => {
+        if (event.target == modal) modal.style.display = 'none';
+        if (!datePickerButton.contains(event.target) && !calendarDropdown.contains(event.target)) {
+            calendarDropdown.style.display = 'none';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', loadInitialData);
+</script>
+
+</body>
+</html>

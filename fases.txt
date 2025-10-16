@@ -1,0 +1,102 @@
+Fase 1: Creación del Producto Mínimo Viable (MVP) y Lanzamiento
+(Objetivo: Lanzar la plataforma con su funcionalidad principal y el modelo de monetización básico para validar la idea en el mercado).
+
+Servidor Inicial: Usar un equipo propio (Ryzen 5 3400, 16GB RAM, GPU) con llama.cpp.
+
+IA Local: Reemplazar la API de Google por un modelo de IA local (empezar con 8B).
+
+Búsqueda Gratuita: La búsqueda por título se mantiene sin coste.
+
+Pago por Click: 15 céntimos por cada explicación de la IA.
+
+Pago Directo: Permitir pagos con PayPal sin necesidad de registro.
+
+Bonos con Descuento: Paquetes de 50 a 500 clicks con precio por click reducido (de 14 a 6 céntimos).
+
+Cuentas Demo Gratuitas: 3 visualizaciones diarias de resúmenes ya generados por otros.
+
+Verificación Cuentas Demo: Requerir verificación de cuenta de PayPal para evitar abusos.
+
+Promoción de Lanzamiento: 10% de descuento en la primera compra de un bono.
+
+Fase 2: Captación de Tráfico y Mejora del Valor Añadido
+(Objetivo: Una vez que el MVP está funcionando, atraer a un público más amplio y profesional mediante contenido gratuito de alto valor y mejorar la funcionalidad principal).
+
+Tablón de Oposiciones: Sección gratuita para atraer opositores y academias.
+
+Tablón de Licitaciones: Sección gratuita para atraer empresas y autónomos.
+
+Tablón de Subvenciones: Sección gratuita para listar ayudas y subvenciones.
+
+Extracción de Requisitos: La IA debe extraer los requisitos en oposiciones y concursos.
+
+Fase 3: Expansión de Servicios y Nuevas Líneas de Ingreso
+(Objetivo: Con una base de usuarios establecida, introducir nuevas funcionalidades de pago y ampliar el alcance del contenido para diversificar los ingresos).
+
+Búsqueda Profunda de Pago: Rastrear una ley a través de sus modificaciones a lo largo del tiempo.
+
+Precio Búsqueda Profunda: 1€ por año en curso + 1€ por año de antigüedad de la ley.
+
+Extra Búsqueda Profunda: Ofrecer explicación con IA de los resultados por el doble de precio.
+
+Verificación Autónomos: Solicitar datos para confirmar el estado de autónomo (cuidando la LOPD).
+
+Suscripción Autónomos: Entre 15€ y 20€ mensuales.
+
+Servicio Autónomos: Búsqueda diaria automática y proactiva por código de actividad, con envío de resumen por email.
+
+Ampliación de Fuentes: Integrar todos los boletines oficiales de España (BOE, BORME, autonómicos).
+
+Fuente Europea: Añadir normativas de la Unión Europea que afecten a España.
+
+Fase 4: Fidelización, Marketing a Gran Escala y Escalabilidad Técnica
+(Objetivo: Fomentar la retención de clientes a largo plazo y preparar la infraestructura para un crecimiento masivo).
+
+Mecánica Sorteos: Una participación por cada tramo de 50 clicks comprados.
+
+Sorteo Semanal: Un bono de 100 clicks.
+
+Sorteo Mensual: Un bono de 500 clicks.
+
+Sorteo Hito: Un millón de clicks al alcanzar esa cifra en la plataforma.
+
+Servidor Futuro: Migrar a un servidor dedicado cuando crezca la demanda.
+
+
+Proceso de Análisis de Consecuencias por IA
+En lugar de una única petición para simplificar, se realizaría una cadena de análisis para construir una visión más completa de la ley.
+
+Análisis de Sentimiento y Tono: La IA primero analizaría el texto para determinar el tono general y el sentimiento expresado en él. También podría realizar un análisis de sentimiento público, contrastando el contenido de la ley con comentarios en redes sociales y artículos de noticias para medir la reacción del público. Esto ayuda a identificar si una ley es polémica o ampliamente aceptada.
+
+Identificación de Grupos Afectados y Obligaciones: La IA utilizaría técnicas como el Reconocimiento de Entidades Nombradas (NER) para identificar a los colectivos, organizaciones o individuos mencionados. A continuación, extraería las obligaciones, prohibiciones y derechos que la ley les impone.
+
+Análisis Predictivo de Riesgos: Utilizando patrones de legislaciones anteriores, la IA puede señalar cláusulas o disposiciones que históricamente han generado conflictos, litigios o problemas de implementación. Por ejemplo, puede identificar ambigüedades en el lenguaje que podrían llevar a diferentes interpretaciones.
+
+Generación Estructurada del Análisis: Finalmente, se le pediría a la IA que estructure toda la información recopilada en un formato claro de pros y contras.
+
+Cómo se Mostraría en el Resumen Final
+El resumen generado por la IA podría incluir las siguientes secciones, además de los puntos clave que ya teníais pensados:
+
+Análisis de Impacto (Generado por IA)
+
+Posibles Consecuencias Positivas (Pros):
+
+Ejemplo: "Se espera que esta medida agilice los trámites administrativos para los autónomos, reduciendo la carga burocrática en un 20%."
+
+Ejemplo: "La ley busca fomentar la contratación indefinida ofreciendo nuevas bonificaciones a las empresas."
+
+Posibles Consecuencias Negativas (Contras):
+
+Ejemplo: "El aumento de los requisitos podría dificultar el acceso a las ayudas para pequeñas empresas con menos recursos administrativos."
+
+Ejemplo: "Existe un riesgo de sobrecoste para las arcas públicas si la demanda de las nuevas subvenciones supera las previsiones."
+
+Puntos de Controversia o Problemas Potenciales:
+
+Ejemplo: "El artículo 5 es ambiguo en su redacción, lo que podría generar conflictos de interpretación entre las distintas administraciones."
+
+Ejemplo: "El análisis de sentimiento público indica una reacción mayoritariamente negativa por parte de las asociaciones de consumidores, que consideran la medida insuficiente."
+
+Advertencia Importante:
+
+Como señalan los expertos, es crucial recordar que la IA no reemplaza el juicio humano. El análisis de la IA carece de una comprensión real del contexto y los matices legales. Por lo tanto, sería fundamental incluir un descargo de responsabilidad claro, indicando que este análisis es una interpretación automatizada y no constituye asesoramiento legal profesional. Para garantizar la calidad, se deberían implementar protocolos de verificación y auditorías periódicas del contenido generado por la IA.

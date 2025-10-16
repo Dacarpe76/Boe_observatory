@@ -1,0 +1,142 @@
+Plan de negocio LexClara
+Fecha: 10 de octubre de 2025
+Destinatario: Inversores de capital semilla
+Remitente: Equipo fundador de LexClara
+
+1. Resumen Ejecutivo
+LexClara es una plataforma SaaS LegalTech que simplifica el BOE (Boletín Oficial del Estado) mediante inteligencia artificial, traduciéndolo a lenguaje claro y estructurado en tiempo real, especialmente orientado a pymes, autónomos y profesionales.
+La integración inmediata de pagos con PayPal permite que cualquier usuario se convierta en cliente en segundos, desde una única consulta puntual hasta una suscripción mensual.
+
+2. Análisis del Problema
+El BOE publica más de 100.000 disposiciones anuales.
+
+El 82% de la población y el 95% de las pymes/autónomos encuentran ininteligible su lenguaje.
+
+El desconocimiento legal genera altos costos en gestoría y riesgo de sanciones/subvenciones perdidas.
+
+La sobrecarga normativa aumenta cada año, exigiendo soluciones tecnológicas de simplificación y cumplimiento.
+
+3. Propuesta de Valor
+Visualización en doble panel: texto legal original y su “traducción” clara y estructurada instantánea.
+
+Ahorro de tiempo, disminución de costes legales y reducción de errores normativos.
+
+Base de datos propia de normativas simplificadas con caching inteligente.
+
+Pagos automáticos y sin fricción vía PayPal, tanto por consulta individual como por suscripción.
+
+4. Mercado Objetivo y Tamaño
+SAM España: 6,3 millones de potenciales usuarios (autónomos y pymes)
+
+Mercado en expansión: legal-compliance, gestorías, asesorías, y departamentos normativos en empresas.
+
+Proporción sectorial estimada: 65% servicios, 20% comercio, 10% industria, 5% sector público/otras.
+
+Estrategia SOM (Servicio Obtible de Mercado)
+Año 1: 0,5% penetración SAM (31.500 usuarios)
+
+Año 3: 2% penetración (126.000 usuarios)
+
+Año 5: 3% penetración (189.000 usuarios)
+
+Expansión internacional desde año 3 (Latinoamérica, Europa legal LATAM/UE)
+
+5. Modelo de Negocio
+Modalidad	Descripción	Precio
+Freemium	Visualización de titulares y primera consulta gratuita	0 €
+Pago por clic	Traducción instantánea por entrada jurídica	0,15 € / consulta
+Profesional	Suscripción para autónomos: 100 consultas/mes incluidos, resto 0,10 €	19,99 €/mes
+Negocio	Suscripción para empresas: 300 consultas/mes incluidos, resto 0,07 €	49,99 €/mes
+Sistema de pago instantáneo: integración total con PayPal para cobrar consultas puntuales y mantener suscriptores con alta conversión.
+
+Tarifa flexible, accesible y de bajo riesgo para facilitar la adopción de usuarios profesionales.
+
+6. Ventaja Competitiva
+Almacenamiento en caché inteligente: el primer usuario paga la generación por IA, las siguientes consultas bajan el coste marginal a casi cero.
+
+Fine-tuning jurídico español: modelos LLM adaptados a la normativa local aseguran la máxima precisión.
+
+Red de contenido: cada consulta contribuye a crear una normativa de bibliotecas simplificadas, haciendo la plataforma más rápida y valiosa con cada usuario agregada.
+
+Pagos automáticos PayPal: velocidad y confianza para la captación de usuarios y empresas.
+
+7. Hoja de ruta del producto
+Fase	Duración	Hitos	Inversión estimada
+Jugador Más Valioso (MVP)	3 meses	Beta funcional web + pagos activos (PayPal), panel legal-llano, seguimiento de consultas	80.000 €
+Ir al mercado	6 meses	Captación primeros usuarios pagos, validación de precios y retención, iteración IA	100.000 €
+Expansión	6-9 meses	Apps móviles, nuevas fuentes normativas, alianzas gestorías, ajuste avanzado	150.000 €
+Escalado	12-18 meses	Capilaridad nacional, internacionalización, integración con ERP/CRM jurídico	120.000 €
+8. Equipo Fundador
+CEO: Experiencia en legaltech y digitalización de despachos
+
+CTO: Especialista en IA de lenguaje natural y legal
+
+Jefe de Producto: Experto UX/UI y SaaS B2B
+
+Desarrollo de negocio: Red propia en gestorías y asociaciones profesionales
+
+9. Estrategia de Captación y Marketing
+Acciones inbound (SEO, contenido útil sobre legislación práctica)
+
+Asociaciones con colegios profesionales/autónomos, asociaciones pymes
+
+Campañas LinkedIn/Google Ads segmentadas a gestorías, asesorías y RRHH legales
+
+Webinars y pruebas gratuitas para captar a los clientes más reacciones
+
+Programa de referidos y descuentos por volumen para grandes despachos
+
+10. Proyecciones Financieras a 5 años
+Métrica	Año 1	Año 2	Año 3	Año 4	Año 5
+Usuarios activos	31.500	75.000	126.000	160.000	189.000
+% tasa de suscripción	10%	15%	20%	22%	25%
+Suscriptores de pago	3.150	11.250	25.200	35.200	47.250
+Ingresos anuales (€)	750.000	2.100.000	4.500.000	6.400.000	8.500.000
+Coste variable IA (€)	-45.000	-90.000	-150.000	-200.000	-240.000
+Coste fijo equipo/mkt (€)	-400.000	-600.000	-950.000	-1.200.000	-1.500.000
+EBITDA (€)	305.000	1.410.000	3.400.000	5.000.000	6.760.000
+Hipótesis: solo el 15-20% de consultas anuales requieren generación de IA, el resto por almacenamiento en caché centralizado.
+
+11. Análisis de la competencia
+Competidor	Producto / Foco	IA jurídico propio	Precio	Interfaz de "doble panel"	Notas clave
+Lefebvre	Herramientas jurídicas premium	No (semántica)	100€/mes+	No	Muy centrado en despachos
+Sepín	Jurisprudencia comentada	Parcial	60-80€/mes	No	Sin traducción automática
+El Derecho	BBDD legislación/jurisprudencia	No	60€/mes	No	Sin panel simplificado
+LexClara	IA, BOE en lenguaje claro	Sí (ajuste fino)	Desde 0,15€/consulta	Si	Mayor usabilidad y acceso
+12. Ejemplo Real de Traducción (Demo)
+BOE original:
+"Orden TED/1101/2025, de 7 de octubre, por la que se establecen los servicios mínimos en el sector de hidrocarburos ante la convocatoria de huelga general prevista para el 15 de octubre de 2025."
+
+Versión LexClara:
+“El Gobierno exige que las empresas de hidrocarburos mantengan un servicio esencial durante la huelga general del 15 de octubre para garantizar que la gente tenga acceso a energía y combustible.”
+
+13. Flujo de Usuario
+El usuario selecciona la disposición legal relevante en el visor LexClara.
+
+Visualiza en dos paneles: texto legal original y explicación clara.
+
+Si supera el plan gratuito, el sistema le invita a pagar (PayPal) de forma instantánea.
+
+El usuario paga por consulta (0,15 €) o activa una suscripción mensual.
+
+Acceso tras pago inmediato, facturación automática y seguimiento de uso personalizable.
+
+Empresas pueden asignar consultas a equipos internos.
+
+14. Solicitud
+Inversión solicitada:450.000 €
+Destinado a:
+
+Finalizar desarrollo web y apps móviles (MVP): 180.000 €
+
+Corpus jurídico y formación IA: 90.000 €
+
+Marketing y ventas: 112.500€
+
+Operaciones y administración: 67.500 €
+
+Objetivo:
+
+Validar modelo de suscripción con 5.000 suscriptores de pago.
+
+Alcanzar el punto de equilibrio en menos de 15 meses.
